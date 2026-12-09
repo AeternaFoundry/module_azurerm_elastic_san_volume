@@ -12,5 +12,15 @@ resource "azurerm_elastic_san_volume" "elastic_san_volumes" {
       source_type = create_source.value.source_type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
