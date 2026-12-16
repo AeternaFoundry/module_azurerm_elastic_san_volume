@@ -58,11 +58,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.elastic_san_volumes : (
+        v.create_source == null || ((can(regex("^(/[^/]+/[^/]+)+$", v.create_source.source_id))) || (can(regex("^(/[^/]+/[^/]+)+$", v.create_source.source_id))) || (can(regex("^(/[^/]+/[^/]+)+$", v.create_source.source_id))) || (can(regex("^(/[^/]+/[^/]+)+$", v.create_source.source_id))))
+      )
+    ])
+    error_message = "any of: must be a valid Azure resource ID; must be a valid Azure resource ID; must be a valid Azure resource ID; must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.elastic_san_volumes : (
         v.create_source == null || (contains(["Disk", "DiskRestorePoint", "DiskSnapshot", "VolumeSnapshot"], v.create_source.source_type))
       )
     ])
-    error_message = "must be one of: Disk, DiskRestorePoint, DiskSnapshot, VolumeSnapshot"
+    error_message = "must be one of: \"Disk\", \"DiskRestorePoint\", \"DiskSnapshot\", \"VolumeSnapshot\""
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
